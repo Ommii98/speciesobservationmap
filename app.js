@@ -78,6 +78,20 @@ class SpeciesExplorer {
             this.searchTimeout = setTimeout(() => this.suggestSpecies(query), 300);
         });
 
+        // Search when Enter is pressed in search bar
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = searchInput.value.trim();
+                if (query.length >= 2) this.searchSpecies(query);
+            }
+        });
+
+        // Search button click
+        document.getElementById('search-submit').addEventListener('click', () => {
+            const query = searchInput.value.trim();
+            if (query.length >= 2) this.searchSpecies(query);
+        });
+
         daysInput.addEventListener('change', () => {
             this.state.days = parseInt(daysInput.value) || 30;
             if (this.state.taxonId) {

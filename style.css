@@ -73,10 +73,17 @@ header {
     z-index: 1000;
 }
 
+.search-input-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
 .search-input-wrapper {
     position: relative;
     display: flex;
     align-items: center;
+    flex: 1;
 }
 
 .search-input-wrapper i {
@@ -300,6 +307,12 @@ header {
     gap: 0.5rem;
     transition: var(--transition);
     margin-top: 1.5rem;
+}
+
+.btn.small-btn {
+    width: auto;
+    margin-top: 0;
+    padding: 1rem;
 }
 
 .btn.primary {
