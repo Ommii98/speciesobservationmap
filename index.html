@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Species Explorer | Global Observation Map</title>
+    <meta name="description"
+        content="Explore the global distribution of millions of species using real-time observation data from GBIF.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" />
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="glass-panel">
+            <header>
+                <div class="logo">
+                    <i class="ph-bold ph-leaf"></i>
+                    <span>SpeciesExplorer</span>
+                </div>
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="species-search" placeholder="Search for a species..." autocomplete="off">
+                        <div id="search-loading" class="spinner hidden"></div>
+                    </div>
+                    <div id="search-results" class="glass-panel hidden"></div>
+                </div>
+                <div class="time-filter-wrapper">
+                    <label for="days-input">Sightings in past:</label>
+                    <input type="number" id="days-input" value="30" min="1" max="365">
+                    <span>days</span>
+                </div>
+            </header>
+
+            <main id="info-panel" class="hidden">
+                <div class="species-image-container">
+                    <img id="species-image" src="" alt="Species Image">
+                    <div class="image-overlay"></div>
+                </div>
+
+                <div class="species-header">
+                    <h1 id="common-name">Common Name</h1>
+                    <p id="scientific-name">Scientific Name</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Observations</span>
+                        <span id="stat-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Taxonomy</span>
+                        <span id="stat-class" class="stat-value">-</span>
+                    </div>
+                </div>
+
+                <div class="taxonomy-list">
+                    <h3>Classification</h3>
+                    <ul id="taxonomy-steps">
+                        <!-- Taxonomy items will be injected here -->
+                    </ul>
+                </div>
+
+                <div class="actions">
+                    <button id="view-gbif" class="btn primary">
+                        <i class="ph ph-arrow-square-out"></i> View on GBIF
+                    </button>
+                </div>
+            </main>
+
+            <footer id="intro-panel">
+                <div class="welcome-text">
+                    <h2>Global Biodiversity at Your Fingertips</h2>
+                    <p>Search for any animal, plant, or fungus to visualize its global distribution across the world
+                        map.</p>
+                </div>
+                <div class="quick-links">
+                    <p>Try searching for:</p>
+                    <div class="chips">
+                        <button class="chip" onclick="app.searchSpecies('Panthera leo')">Lion</button>
+                        <button class="chip" onclick="app.searchSpecies('Quercus robur')">English Oak</button>
+                        <button class="chip" onclick="app.searchSpecies('Amanita muscaria')">Fly Agaric</button>
+                    </div>
+                </div>
+            </footer>
+            
+            <div class="creator-credit" style="padding: 1rem 2rem; border-top: 1px solid var(--border); margin-top: auto; font-size: 0.85rem; color: var(--text-secondary); text-align: center; font-weight: 600;">
+                SpeciesExplorer by Hariom Vishwakarma
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <div id="map"></div>
+
+        <!-- Overlay Controls -->
+        <div class="map-controls top-right">
+            <div class="control-group glass-panel">
+                <button id="toggle-layer" title="Toggle Map Style">
+                    <i class="ph ph-layers"></i>
+                </button>
+                <button id="locate-me" title="My Location">
+                    <i class="ph ph-crosshair"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+
+</html>
